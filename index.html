@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive Kanban task board built with HTML, CSS and JavaScript.">
+  <title>TaskFlow | Kanban Board</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-content">
+      <div class="brand">
+        <p class="eyebrow">TASK MANAGER</p>
+        <h1>TaskFlow</h1>
+        <p class="subtitle">Plan your work. Track your progress. Get things done.</p>
+      </div>
+
+      <form id="add-task-form" class="add-task-form">
+        <div class="form-field title-field">
+          <label for="task-title">Task name</label>
+          <input id="task-title" name="title" type="text" placeholder="What needs to be done?" maxlength="100" required>
+        </div>
+        <div class="form-field">
+          <label for="task-priority">Priority</label>
+          <select id="task-priority" name="priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+        <button class="add-button" type="submit">+ Add task</button>
+      </form>
+    </div>
+  </header>
+
+  <main id="board" class="board" aria-label="Kanban board">
+    <section class="column" data-status="todo" aria-labelledby="todo-heading">
+      <div class="column-heading">
+        <div class="heading-title">
+          <span class="status-dot todo-dot" aria-hidden="true"></span>
+          <h2 id="todo-heading">To Do</h2>
+        </div>
+        <span class="task-count" data-count-for="todo">0</span>
+      </div>
+      <div class="task-list" data-task-list="todo"></div>
+    </section>
+
+    <section class="column" data-status="doing" aria-labelledby="doing-heading">
+      <div class="column-heading">
+        <div class="heading-title">
+          <span class="status-dot progress-dot" aria-hidden="true"></span>
+          <h2 id="doing-heading">In Progress</h2>
+        </div>
+        <span class="task-count" data-count-for="doing">0</span>
+      </div>
+      <div class="task-list" data-task-list="doing"></div>
+    </section>
+
+    <section class="column" data-status="done" aria-labelledby="done-heading">
+      <div class="column-heading">
+        <div class="heading-title">
+          <span class="status-dot done-dot" aria-hidden="true"></span>
+          <h2 id="done-heading">Done</h2>
+        </div>
+        <span class="task-count" data-count-for="done">0</span>
+      </div>
+      <div class="task-list" data-task-list="done"></div>
+    </section>
+  </main>
+
+  <p id="board-message" class="sr-only" role="status" aria-live="polite"></p>
+  <footer class="page-footer">Built with HTML, CSS &amp; JavaScript</footer>
+</body>
+</html>
